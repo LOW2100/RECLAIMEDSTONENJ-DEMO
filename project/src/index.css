@@ -1,0 +1,83 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Accessibility Styles */
+.high-contrast {
+  filter: contrast(150%);
+}
+
+.invert-colors {
+  filter: invert(1) hue-rotate(180deg);
+}
+
+.underline-links a {
+  text-decoration: underline !important;
+}
+
+.big-cursor,
+.big-cursor * {
+  cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><path d="M2 2 L14 14 L10 14 L10 26 L6 26 L6 14 L2 14 Z" fill="black"/><path d="M3 3 L13 13 L9 13 L9 25 L7 25 L7 13 L3 13 Z" fill="white"/></svg>') 16 16, auto !important;
+}
+
+.reading-guide {
+  position: relative;
+}
+
+.reading-guide::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: #ff0000;
+  z-index: 9999;
+  pointer-events: none;
+  animation: reading-guide 0.1s ease-out;
+}
+
+@keyframes reading-guide {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.text-spacing {
+  letter-spacing: 0.1em !important;
+  word-spacing: 0.2em !important;
+  line-height: 1.8 !important;
+}
+
+.text-spacing * {
+  letter-spacing: 0.1em !important;
+  word-spacing: 0.2em !important;
+  line-height: 1.8 !important;
+}
+
+.dyslexia-font,
+.dyslexia-font * {
+  font-family: 'Comic Sans MS', 'Trebuchet MS', Verdana, sans-serif !important;
+}
+
+/* Focus indicators for better keyboard navigation */
+*:focus {
+  outline: 2px solid #3b82f6 !important;
+  outline-offset: 2px !important;
+}
+
+/* Skip to content link */
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 6px;
+  background: #000;
+  color: #fff;
+  padding: 8px;
+  text-decoration: none;
+  z-index: 1000;
+  border-radius: 4px;
+}
+
+.skip-link:focus {
+  top: 6px;
+}
